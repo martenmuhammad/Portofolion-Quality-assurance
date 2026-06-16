@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Rizki Marten — QA Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --navy-card: #162336;
+    --navy-border: #1E3348;
+    --cyan: #00E5FF;
+    --cyan-dim: rgba(0,229,255,0.12);
+    --cyan-glow: rgba(0,229,255,0.3);
+    --white: #F0F4F8;
+    --muted: #7A9BB5;
+    --green: #00FF87;
+    --red: #FF4D6D;
+    --yellow: #FFD60A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 6vw;
+    background: rgba(13,27,42,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--navy-border);
+  }
+  .nav-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--cyan);
+    letter-spacing: 0.05em;
+  }
+  .nav-logo span { color: var(--muted); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 120px 6vw 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+  .hero-glow {
+    position: absolute; top: -200px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,229,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--cyan);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block; width: 28px; height: 1px;
+    background: var(--cyan);
+  }
+  .hero-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(42px, 7vw, 88px);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .hero-name .accent { color: var(--cyan); }
+  .hero-role {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(18px, 2.8vw, 28px);
+    font-weight: 400;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+  .hero-desc {
+    max-width: 560px;
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 48px;
+  }
+  .hero-stats {
+    display: flex; gap: 48px; flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px; font-weight: 700;
+    color: var(--cyan);
+  }
+  .stat-label {
+    font-size: 12px; color: var(--muted);
+    letter-spacing: 0.06em; text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .hero-cta {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px;
+    background: var(--cyan);
+    color: var(--navy);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px; font-weight: 600;
+    letter-spacing: 0.04em;
+    border: none; border-radius: 6px;
+    cursor: pointer; text-decoration: none;
+    transition: box-shadow .25s, transform .2s;
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 24px var(--cyan-glow);
+    transform: translateY(-2px);
+  }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px;
+    background: transparent;
+    color: var(--cyan);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px; font-weight: 600;
+    letter-spacing: 0.04em;
+    border: 1px solid var(--cyan);
+    border-radius: 6px;
+    cursor: pointer; text-decoration: none;
+    transition: background .2s, transform .2s;
+  }
+  .btn-outline:hover {
+    background: var(--cyan-dim);
+    transform: translateY(-2px);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 100px 6vw;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--cyan);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1; max-width: 80px; height: 1px;
+    background: var(--navy-border);
+  }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+  }
+  .divider {
+    width: 100%; height: 1px;
+    background: var(--navy-border);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .skill-card {
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
+    border-radius: 10px;
+    padding: 24px;
+    transition: border-color .2s, transform .2s;
+  }
+  .skill-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-3px);
+  }
+  .skill-card-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .skill-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .skill-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 12px;
+    font-size: 12px; font-weight: 500;
+    background: var(--navy);
+    border: 1px solid var(--navy-border);
+    border-radius: 4px;
+    color: var(--white);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .skill-tag.passed::before {
+    content: '✓';
+    color: var(--green);
+    font-size: 10px;
+  }
+
+  /* EXPERIENCE TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 8px; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--cyan), transparent);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 56px;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: -36px; top: 8px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan-glow);
+  }
+  .timeline-meta {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 8px; flex-wrap: wrap;
+  }
+  .timeline-company {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px; font-weight: 600;
+    color: var(--white);
+  }
+  .timeline-badge {
+    padding: 3px 10px;
+    background: var(--cyan-dim);
+    border: 1px solid rgba(0,229,255,0.3);
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--cyan);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .timeline-period {
+    font-size: 12px; color: var(--muted);
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .timeline-role {
+    font-size: 14px; color: var(--cyan);
+    font-weight: 500; margin-bottom: 14px;
+  }
+  .timeline-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .timeline-list li {
+    font-size: 14px; color: var(--muted);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.65;
+  }
+  .timeline-list li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--cyan);
+    font-size: 12px;
+  }
+
+  /* EDUCATION & ACHIEVEMENTS */
+  .edu-card {
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
+    border-radius: 10px;
+    padding: 32px;
+    margin-bottom: 24px;
+  }
+  .edu-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; flex-wrap: wrap; gap: 12px;
+    margin-bottom: 8px;
+  }
+  .edu-school {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px; font-weight: 600;
+  }
+  .edu-gpa {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+    padding: 4px 12px; border-radius: 4px;
+  }
+  .edu-major {
+    font-size: 14px; color: var(--muted); margin-bottom: 20px;
+  }
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .achievement-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 12px;
+    background: var(--navy);
+    border-radius: 6px;
+    border: 1px solid var(--navy-border);
+  }
+  .achievement-icon {
+    font-size: 16px; flex-shrink: 0; margin-top: 1px;
+  }
+  .achievement-text {
+    font-size: 12px; color: var(--muted); line-height: 1.5;
+  }
+
+  /* TRAINING */
+  .training-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .training-card {
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
+    border-radius: 8px;
+    padding: 18px;
+    transition: border-color .2s, transform .2s;
+  }
+  .training-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-3px);
+  }
+  .training-issuer {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--cyan);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .training-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.4;
+  }
+
+  /* CONTACT */
+  #contact {
+    text-align: center;
+    padding: 80px 6vw 100px;
+  }
+  .contact-inner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .contact-sub {
+    font-size: 15px; color: var(--muted); margin-bottom: 40px;
+  }
+  .contact-links {
+    display: flex; justify-content: center; gap: 20px;
+    flex-wrap: wrap;
+  }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 24px;
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px; font-weight: 500;
+    transition: border-color .2s, color .2s, transform .2s;
+  }
+  .contact-link:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    transform: translateY(-3px);
+  }
+  .contact-link svg { width: 18px; height: 18px; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--navy-border);
+    padding: 24px 6vw;
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-copy {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--muted);
+  }
+  .status-indicator {
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--muted);
+  }
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0,255,135,0.4); }
+    50% { box-shadow: 0 0 0 5px rgba(0,255,135,0); }
+  }
+
+  /* SCROLL FADE IN */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* SKILL BARS */
+  .skills-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .skill-group-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--cyan);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .skill-bars { display: flex; flex-direction: column; gap: 18px; }
+  .skill-bar-item {}
+  .skill-bar-header {
+    display: flex; justify-content: space-between;
+    font-size: 13px; color: var(--white);
+    margin-bottom: 7px; font-weight: 500;
+  }
+  .skill-pct {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--cyan);
+  }
+  .skill-bar-track {
+    height: 6px;
+    background: var(--navy-border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--cyan), #00b8d4);
+    border-radius: 99px;
+    transition: width 1s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+  .project-card {
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
+    border-radius: 12px;
+    padding: 28px;
+    display: flex; flex-direction: column; gap: 14px;
+    transition: border-color .2s, transform .2s;
+  }
+  .project-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-4px);
+  }
+  .project-header {
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .project-company {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--cyan);
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .project-period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--muted);
+  }
+  .project-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px; font-weight: 600;
+    color: var(--white); line-height: 1.3;
+  }
+  .project-desc {
+    font-size: 13px; color: var(--muted);
+    line-height: 1.7;
+  }
+  .project-tags {
+    display: flex; flex-wrap: wrap; gap: 7px;
+  }
+  .project-tag {
+    padding: 4px 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--cyan);
+    background: var(--cyan-dim);
+    border: 1px solid rgba(0,229,255,0.2);
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+  .project-highlights {
+    display: flex; gap: 24px;
+    padding-top: 14px;
+    border-top: 1px solid var(--navy-border);
+    margin-top: auto;
+  }
+  .highlight-item { display: flex; flex-direction: column; gap: 2px; }
+  .highlight-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px; font-weight: 700; color: var(--cyan);
+  }
+  .highlight-label {
+    font-size: 10px; color: var(--muted);
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+
+  @media (max-width: 600px) {
+    .hero-stats { gap: 28px; }
+    nav { padding: 14px 5vw; }
+    .nav-links { display: none; }
+    section { padding: 72px 5vw; }
+    .timeline { padding-left: 20px; }
+    .timeline-period { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><span>~/</span>rizki-marten</div>
+  <ul class="nav-links">
+    <li><a href="#about">Profil</a></li>
+    <li><a href="#education">Pendidikan</a></li>
+    <li><a href="#experience">Pengalaman</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="about" style="max-width:100%; padding:0;">
+  <div id="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow"></div>
+    <div style="position:relative; max-width:1200px; margin:0 auto; width:100%; padding: 0 6vw;">
+      <div class="hero-tag">QA Automation Engineer</div>
+      <h1 class="hero-name">Muhammad<br>Rizki <span class="accent">Marten</span></h1>
+      <p class="hero-role">Quality Assurance · Test Automation · Agile SDLC</p>
+      <p class="hero-desc">
+        Lulusan Sistem Informasi dengan IPK 3.83, berpengalaman dalam automation testing menggunakan Katalon Studio, API testing, regression testing, dan validasi data. Berdedikasi untuk memastikan kualitas perangkat lunak sebelum deployment.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">50+</div>
+          <div class="stat-label">Automated Test Cases</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">3.83</div>
+          <div class="stat-label">IPK / 4.00</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">7+</div>
+          <div class="stat-label">Prestasi Kompetisi</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Pengalaman Magang</div>
+        </div>
+      </div>
+      <div class="hero-cta">
+        <a href="mailto:marten110censi@gmail.com" class="btn-primary">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" stroke="none"/><path d="M4 4l8 8 8-8M4 20l6-6m8 6l-6-6"/></svg>
+          Hubungi Saya
+        </a>
+        <a href="tel:+6282126228147" class="btn-outline">+62 821-2622-8147</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Pendidikan & Prestasi</div>
+  <h2 class="section-title">Latar Belakang</h2>
+  <div class="edu-card fade-in">
+    <div class="edu-header">
+      <div>
+        <div class="edu-school">Universitas Budi Luhur</div>
+        <div class="edu-major">Sistem Informasi · 2021 – 2025</div>
+      </div>
+      <div class="edu-gpa">IPK: 3.83 / 4.00</div>
+    </div>
+    <div style="font-size:13px; color:var(--muted); margin-bottom:16px; font-family:'JetBrains Mono',monospace; letter-spacing:0.06em;">PRESTASI & PENCAPAIAN</div>
+    <div class="achievements-grid">
+      <div class="achievement-item">
+        <div class="achievement-icon">🥉</div>
+        <div class="achievement-text">Juara 3 MonsoonSIM National Si Fest 2024, Universitas Budi Luhur, Nov 2024</div>
+      </div>
+      <div class="achievement-item">
+        <div class="achievement-icon">🏆</div>
+        <div class="achievement-text">1st Place UNP MonsoonSIM Competition — Retail Sector, Universitas Negeri Padang, Jun 2024</div>
+      </div>
+      <div class="achievement-item">
+        <div class="achievement-icon">🌍</div>
+        <div class="achievement-text">Finalist Enterprise Resource Planning Internasional, Des 2026</div>
+      </div>
+      <div class="achievement-item">
+        <div class="achievement-icon">🎖️</div>
+        <div class="achievement-text">Finalist Epic International ERP Competition, Universitas Ciputra, Mei 2024</div>
+      </div>
+      <div class="achievement-item">
+        <div class="achievement-icon">⭐</div>
+        <div class="achievement-text">Finalist Rector Club 2024, Universitas Pakuan Bogor, Des 2024</div>
+      </div>
+      <div class="achievement-item">
+        <div class="achievement-icon">🎯</div>
+        <div class="achievement-text">Finalist MonsoonSIM Grand Economix 4.0, Universitas Negeri Jakarta, Nov 2023</div>
+      </div>
+      <div class="achievement-item">
+        <div class="achievement-icon">🎓</div>
+        <div class="achievement-text">Finalist Indonesian Enterprise Category Competition, Universitas Pakuan Bogor, Sep 2023</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAINING -->
+  <div style="margin-top:48px;" class="fade-in">
+    <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--cyan); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:20px;">Pelatihan & Sertifikasi</div>
+    <div class="training-grid">
+      <div class="training-card">
+        <div class="training-issuer">MySkill · 2026</div>
+        <div class="training-name">QA Automation Engineer Learning Path</div>
+      </div>
+      <div class="training-card">
+        <div class="training-issuer">Katalon Studio · 2026</div>
+        <div class="training-name">Katalon Practitioner Certification</div>
+      </div>
+      <div class="training-card">
+        <div class="training-issuer">Postman · 2026</div>
+        <div class="training-name">API Testing Academy Path</div>
+      </div>
+      <div class="training-card">
+        <div class="training-issuer">MySkill · 2026</div>
+        <div class="training-name">Product & Project Management Learning Path</div>
+      </div>
+      <div class="training-card">
+        <div class="training-issuer">Microsoft / Kartu Prakerja · 2024</div>
+        <div class="training-name">Microsoft Azure Fundamental</div>
+      </div>
+      <div class="training-card">
+        <div class="training-issuer">Edspert.id · Feb 2024</div>
+        <div class="training-name">Mini Bootcamp Microsoft Excel</div>
+      </div>
+      <div class="training-card">
+        <div class="training-issuer">RevoU · Okt 2024</div>
+        <div class="training-name">Mini Course Data Analytics</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Pengalaman</div>
+  <h2 class="section-title">Riwayat Kerja</h2>
+  <div class="timeline">
+    <!-- QA Automation -->
+    <div class="timeline-item fade-in">
+      <div class="timeline-meta">
+        <span class="timeline-company">PT Jamkrindo</span>
+        <span class="timeline-badge">QA Automation</span>
+        <span class="timeline-period">Jan 2026 – Mei 2026</span>
+      </div>
+      <div class="timeline-role">QA Automation Engineer Intern</div>
+      <ul class="timeline-list">
+        <li>Mengembangkan dan mengeksekusi <strong style="color:var(--cyan)">50+ automated test case</strong> menggunakan Katalon Studio pada aplikasi JPrime dan Data Warehouse (DWH).</li>
+        <li>Menyusun dan mengelola test suite untuk regression testing dan validasi sistem.</li>
+        <li>Melakukan validasi dan rekonsiliasi data antara sistem JPrime dan DWH untuk memastikan konsistensi dan akurasi data.</li>
+        <li>Mengidentifikasi, mendokumentasikan, dan melaporkan defect melalui Jira serta melakukan retesting bersama tim developer.</li>
+        <li>Berkolaborasi dengan PM, System Analyst, Developer, dan QA dalam Agile SDLC.</li>
+        <li>Terlibat penuh dalam tahapan STLC: analisis kebutuhan, pembuatan test case, eksekusi, pelaporan defect, retesting, hingga regression testing.</li>
+      </ul>
+    </div>
+    <!-- IT Governance -->
+    <div class="timeline-item fade-in">
+      <div class="timeline-meta">
+        <span class="timeline-company">PT Jamkrindo</span>
+        <span class="timeline-badge">IT Governance</span>
+        <span class="timeline-period">Nov 2025 – Des 2025</span>
+      </div>
+      <div class="timeline-role">IT Governance Intern</div>
+      <ul class="timeline-list">
+        <li>Verifikasi dan pengelolaan dokumen KAK dan SPK BM-ATB pada <strong style="color:var(--cyan)">9 proyek pengembangan TI</strong>.</li>
+        <li>Monitoring kelengkapan administrasi proyek, termasuk KAK, SPK, BAST, dan dokumen pendukung.</li>
+        <li>Memantau status dan masa berlaku lisensi aplikasi untuk keberlangsungan operasional TI.</li>
+        <li>Mengelola <strong style="color:var(--cyan)">12 dokumen SISTEK</strong> dan administrasi <strong style="color:var(--cyan)">4 konsultan</strong> terkait proyek TI.</li>
+        <li>Menyusun notulen rapat, TOR, bahan presentasi, dan laporan kegiatan Divisi Pengembangan TI.</li>
+      </ul>
+    </div>
+    <!-- Org -->
+    <div class="timeline-item fade-in">
+      <div class="timeline-meta">
+        <span class="timeline-company">Himpunan Sistem Informasi</span>
+        <span class="timeline-badge">Organisasi</span>
+        <span class="timeline-period">Nov 2021 – Jan 2022</span>
+      </div>
+      <div class="timeline-role">Staff Acara</div>
+      <ul class="timeline-list">
+        <li>Menjadi perantara antara narasumber dan dosen antar kampus dan internal.</li>
+        <li>Berperan sebagai speaker pengajar di kampus moonsim ERP (Enterprise Resource Planning).</li>
+        <li>Bertanggung jawab melakukan dokumentasi selama kegiatan acara berlangsung.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Kemampuan</div>
+  <h2 class="section-title">Technical Skills</h2>
+  <div class="skills-two-col">
+    <div>
+      <div class="skill-group-title">// Tools & Testing</div>
+      <div class="skill-bars fade-in">
+        <div class="skill-bar-item"><div class="skill-bar-header"><span>Katalon Studio</span><span class="skill-pct">85%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-pct="85"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-header"><span>Postman (API Testing)</span><span class="skill-pct">80%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-pct="80"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-header"><span>Jira (Defect Tracking)</span><span class="skill-pct">85%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-pct="85"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-header"><span>Manual Testing</span><span class="skill-pct">90%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-pct="90"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-header"><span>Automation Testing</span><span class="skill-pct">82%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-pct="82"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-header"><span>Regression Testing</span><span class="skill-pct">85%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-pct="85"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-header"><span>Git & GitHub</span><span class="skill-pct">70%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-pct="70"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-header"><span>SQL</span><span class="skill-pct">65%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-pct="65"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-header"><span>Groovy</span><span class="skill-pct">60%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-pct="60"></div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="skill-group-title">// Metodologi</div>
+      <div class="skill-card fade-in" style="margin-bottom:20px;">
+        <div class="skill-card-title">QA & Testing</div>
+        <div class="skill-tags">
+          <span class="skill-tag passed">Test Case Design</span>
+          <span class="skill-tag passed">Defect Reporting</span>
+          <span class="skill-tag passed">Data Validation</span>
+          <span class="skill-tag passed">Agile SDLC</span>
+          <span class="skill-tag passed">STLC</span>
+          <span class="skill-tag passed">Retesting</span>
+          <span class="skill-tag passed">Data Reconciliation</span>
+        </div>
+      </div>
+      <div class="skill-group-title" style="margin-top:24px;">// Soft Skills</div>
+      <div class="skill-card fade-in" style="margin-bottom:20px;">
+        <div class="skill-card-title">Interpersonal</div>
+        <div class="skill-tags">
+          <span class="skill-tag passed">Time Management</span>
+          <span class="skill-tag passed">Adaptasi</span>
+          <span class="skill-tag passed">Team Work</span>
+          <span class="skill-tag passed">Komunikasi</span>
+          <span class="skill-tag passed">Data Management</span>
+        </div>
+      </div>
+      <div class="skill-group-title" style="margin-top:24px;">// Bahasa</div>
+      <div class="skill-card fade-in">
+        <div class="skill-tags">
+          <span class="skill-tag passed">Bahasa Indonesia</span>
+          <span class="skill-tag passed">English</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display:none;" class="skills-grid">
+    <div class="skill-card fade-in">
+      <div class="skill-card-title">// Testing</div>
+      <div class="skill-tags">
+        <span class="skill-tag passed">Manual Testing</span>
+        <span class="skill-tag passed">Automation Testing</span>
+        <span class="skill-tag passed">Functional Testing</span>
+        <span class="skill-tag passed">Regression Testing</span>
+        <span class="skill-tag passed">API Testing</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-card-title">// Tools & Platform</div>
+      <div class="skill-tags">
+        <span class="skill-tag passed">Katalon Studio</span>
+        <span class="skill-tag passed">Postman</span>
+        <span class="skill-tag passed">Jira</span>
+        <span class="skill-tag passed">Git & GitHub</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-card-title">// QA Methodologies</div>
+      <div class="skill-tags">
+        <span class="skill-tag passed">Test Case Design</span>
+        <span class="skill-tag passed">Defect Tracking</span>
+        <span class="skill-tag passed">Data Validation</span>
+        <span class="skill-tag passed">Agile SDLC</span>
+        <span class="skill-tag passed">STLC</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-card-title">// Programming</div>
+      <div class="skill-tags">
+        <span class="skill-tag passed">Groovy (Basic)</span>
+        <span class="skill-tag passed">SQL (Basic)</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-card-title">// Soft Skills</div>
+      <div class="skill-tags">
+        <span class="skill-tag passed">Time Management</span>
+        <span class="skill-tag passed">Data Management</span>
+        <span class="skill-tag passed">Adaptasi</span>
+        <span class="skill-tag passed">Team Work</span>
+        <span class="skill-tag passed">Komunikasi</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-card-title">// Bahasa</div>
+      <div class="skill-tags">
+        <span class="skill-tag passed">Indonesia</span>
+        <span class="skill-tag passed">English</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Proyek</div>
+  <h2 class="section-title">Proyek Selama Magang</h2>
+  <div class="projects-grid">
+
+    <div class="project-card fade-in">
+      <div class="project-header">
+        <div class="project-company">PT Jamkrindo &middot; QA Automation</div>
+        <div class="project-period">Jan &ndash; Mei 2026</div>
+      </div>
+      <h3 class="project-title">Automation J-PRIME &amp; DWH Existing Core Program</h3>
+      <p class="project-desc">Mengembangkan dan memelihara automated test scripts menggunakan Katalon Studio untuk aplikasi J-PRIME dan DWH PREMI. Mencakup modul Reinsurance, Insurance, Subrogation, dan Claims. Melakukan end-to-end testing untuk validasi proses bisnis dan integritas data, regression testing pasca update sistem, serta pelaporan hasil eksekusi kepada stakeholder untuk identifikasi dan resolusi defect.</p>
+      <div class="project-tags">
+        <span class="project-tag">Katalon Studio</span>
+        <span class="project-tag">Groovy</span>
+        <span class="project-tag">Regression Testing</span>
+        <span class="project-tag">Data Validation</span>
+        <span class="project-tag">Jira</span>
+        <span class="project-tag">DWH</span>
+      </div>
+      <div class="project-highlights">
+        <div class="highlight-item"><span class="highlight-num">50+</span><span class="highlight-label">Test Cases</span></div>
+        <div class="highlight-item"><span class="highlight-num">4</span><span class="highlight-label">Modul Diuji</span></div>
+        <div class="highlight-item"><span class="highlight-num">E2E</span><span class="highlight-label">Coverage</span></div>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-header">
+        <div class="project-company">PT Jamkrindo &middot; IT Governance</div>
+        <div class="project-period">Nov &ndash; Des 2025</div>
+      </div>
+      <h3 class="project-title">IT Governance, Maturity Assessment &amp; IP Compliance</h3>
+      <p class="project-desc">Berpartisipasi dalam inisiatif tata kelola TI dan kepatuhan, termasuk IT Maturity Assessment berbasis framework COBIT 2019 dan pendaftaran HAKI sistem inti Jamkrindo (JAGUARS). Membantu pengumpulan data, dokumentasi proses, analisis tingkat maturitas, identifikasi gap, dan koordinasi stakeholder. Mendukung evaluasi kepatuhan dan perlindungan aset perangkat lunak perusahaan.</p>
+      <div class="project-tags">
+        <span class="project-tag">IT Governance</span>
+        <span class="project-tag">COBIT 2019</span>
+        <span class="project-tag">HAKI</span>
+        <span class="project-tag">Maturity Assessment</span>
+        <span class="project-tag">Gap Analysis</span>
+        <span class="project-tag">SISTEK</span>
+      </div>
+      <div class="project-highlights">
+        <div class="highlight-item"><span class="highlight-num">9</span><span class="highlight-label">Proyek TI</span></div>
+        <div class="highlight-item"><span class="highlight-num">12</span><span class="highlight-label">Dok SISTEK</span></div>
+        <div class="highlight-item"><span class="highlight-num">4</span><span class="highlight-label">Konsultan</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact" style="max-width:100%; padding:80px 6vw 100px;">
+  <div class="contact-inner fade-in" style="margin:0 auto; max-width:600px; text-align:center;">
+    <div class="section-label" style="justify-content:center;">Kontak</div>
+    <h2 class="section-title" style="margin-bottom:16px;">Mari Terhubung</h2>
+    <p class="contact-sub">Terbuka untuk peluang kerja di bidang Quality Assurance & Software Testing. Silakan hubungi saya!</p>
+    <div class="contact-links">
+      <a href="mailto:marten110censi@gmail.com" class="contact-link">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        marten110censi@gmail.com
+      </a>
+      <a href="tel:+6282126228147" class="contact-link">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        +62 821-2622-8147
+      </a>
+      <a href="https://www.linkedin.com/in/muhammad-rizky-marten" target="_blank" class="contact-link">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">© 2026 Muhammad Rizki Marten · QA Automation Engineer</div>
+  <div class="status-indicator">
+    <div class="status-dot"></div>
+    Open to Work
+  </div>
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
